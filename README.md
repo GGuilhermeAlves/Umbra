@@ -128,13 +128,68 @@ Umbra runs entirely on your computer: no analytics, no servers and no network re
 
 ## Development
 
+### Layout
+
+```
+extension/
+  manifest.json            Manifest V3 (pack.sh adapts it for Firefox)
+  _locales/en, pt_BR/      every interface string
+  src/
+    settings.js            defaults, per-site settings, reading and saving
+    background.js          service worker: install, Aurora, open tabs, loupe captures
+    content.js             the features on pages
+    content.css            the rules the features switch on and off
+    antiflash(-dark).css   Aurora's black cover
+    ui.js                  the feature list and the controls of the popup and the settings page
+    popup.*  options.*     the popup and the settings page with the calibration
+scripts/                   pack.sh, icons (icon_art.py, icon16.py, make_icons.py) and hero.py
+.github/workflows/         builds the zips when a release is published
+```
+
+### How a setting reaches the page
+
+1. **Where it's stored** (`settings.js`). Everything goes to `storage.sync` under two keys. `cfg` holds only what differs from the defaults (`DEFAULTS`). `sites` holds, for each site (without `www.`), only what differs from `cfg`. The value that applies on a page is `{ ...DEFAULTS, ...cfg, ...sites[site] }`. `SITE_KEYS` lists which settings can be per site. Transitions and the loupe's zoom and shortcut, for example, apply everywhere.
+2. **Who saves it** (`ui.js`). The popup and the settings page build their cards from the same list (`SCHEMA`). Each click updates the screen at once, and saving waits 350 ms, because `storage.sync` only accepts about two writes per second. In the "this site" scope the change goes to `sites`. ↺ goes back to the default, or on a site to the value for all sites.
+3. **Who applies it** (`content.js`). It runs in every page and frame from the start of loading (`document_start`). When `storage` changes, it works out the settings again and calls `apply()`, which switches each feature on or off.
+4. **How it shows** (`content.css`). No feature styles elements directly: they set `data-umbra-*` attributes on `<html>` (such as `data-umbra-black`), and `content.css` only acts while the attribute is there. Turning something off means removing the attribute.
+5. **Transitions.** Every change goes through `change()`, which sets `data-umbra-fading` on `<html>` in the same instant as the change. While it's there, a rule makes colours, filters and text weight fade. It's removed when the fade ends, so it never gets in the way of the site's own animations.
+
+### The features inside
+
+- **Text fringing fix.** In Chromium, an `<umbra-aa>` element covers the page with `backdrop-filter: url(#umbra-aa-noop)`, an SVG filter (a 0 px `feOffset`) that changes nothing but makes the browser draw the text beneath it in grey. It always stays the last child of `<html>`, and the `MutationObserver` puts it back there if the site adds something after it. In Firefox, `<html>` gets `filter: opacity(.9999)`.
+- **Smart contrast.** Text is walked with a `TreeWalker` and the parent of each piece is marked light (`data-umbra-t="l"`, luminance above 0.45) or dark (`"d"`). Dark text gets `-webkit-text-stroke-width`. Light text keeps its original colour in `--umbra-r/g/b` and is redrawn as `rgb(calc(var(--umbra-r) * var(--umbra-ld)) …)`, so changing the brightness is just changing `--umbra-ld` on `<html>`.
+- **Eclipse.** For each element it reads `background-color` and accepts neutral near-blacks: brightest channel up to the chosen limit (40 by default) and little difference between channels. The darkest one found (`b`) becomes 0, and every channel `v` of the others becomes `(v − b) × L / (L − b)`, where `L` is the limit. The result goes into `--umbra-kb`, which is why cards and menus still stand out from the background. If the site switches theme (a `class` or `data-theme` change on `<html>` or `<body>`), it all runs again.
+- **Scanning.** Eclipse, Penumbra and smart contrast go through the page bit by bit, in slices of up to 14 ms inside `requestIdleCallback`, so scrolling never stutters. New elements join the queue through the `MutationObserver`.
+- **Penumbra.** Marks `fixed` or `sticky` elements covering at least 1.5% of the screen with `data-umbra-s`, skipping videos, images, frames and full-screen layers. It looks again when scrolling stops, because sticky headers only appear while scrolling.
+- **Logo dimming.** CSS only: YouTube watermark selectors (`.ytp-watermark`, `.iv-branding`…) at the chosen opacity.
+- **Corona and idle cursor.** They listen to mouse, keyboard, scrolling and touch. Every 5 s, Corona checks that the tab is visible, the time has passed and no `<video>` or `<audio>` is playing. Its screen lives in a closed Shadow DOM, so the site can't touch it.
+- **Aurora.** `background.js` registers `antiflash.css` with `scripting.registerContentScripts` only on the sites where it's on (the rest go into `excludeMatches`), so a site with Aurora off never gets the cover. The cover is a black `html::after`. `content.js` lifts it two frames after `DOMContentLoaded`, and a CSS animation lifts it on its own after 1.6 s in case the script fails.
+- **Loupe.** Takes two captures with `tabs.captureVisibleTab`, through `background.js`: one with the text without Umbra's changes (switched off for an instant) and one with them, 560 ms apart because of the browser's capture limit. It then enlarges both in a `<canvas>`. In the panel modes, each pixel is redrawn as that panel's subpixels.
+- **Shortcut.** It belongs to the extension, not the browser. It's saved as `Alt+Shift+KeyU` (using `KeyboardEvent.code`, which doesn't change with the keyboard layout). If it's pressed inside a frame, the request goes through `background.js` to the top page.
+
+### Frames, open tabs and updates
+
+- Inside frames, per-site settings follow the site in the address bar (`location.ancestorOrigins`). Corona, Penumbra and the loupe only run in the top page.
+- On install or update, `background.js` injects `content.css` and the scripts into tabs that were already open, so everything works without reloading.
+- Each copy of `content.js` gets a generation number (`window.__umbraGen`). When a new copy arrives, the old one stops observing and removes its own layer instead of fighting the new one.
+
+### Adding a feature
+
+1. Put the default in `DEFAULTS` (`settings.js`) and, if it can vary per site, in `SITE_KEYS`.
+2. In `content.js`, write an object with `set(on)` that only switches a `data-umbra-*` attribute, and call it inside `change()` in `apply()`.
+3. Write the rule in `content.css`, always starting with `html[data-umbra-…]`.
+4. Add the card to `SCHEMA` in `ui.js`, with its settings.
+5. Add the `f_<key>`, `f_<key>_d` and `o_<setting>` strings to both `messages.json`.
+
+### Commands
+
 ```sh
 bash scripts/pack.sh                  # builds dist/umbra-<version>-chrome.zip and -firefox.zip
 cd scripts && python3 make_icons.py   # icons (the 16 px one is drawn pixel by pixel in icon16.py)
 python3 hero.py                       # the top image, from the captures in hero-src/
 ```
 
-The code lives in `extension/`: `src/content.js` (the features on pages), `src/content.css` (the rules they switch on and off) and `src/ui.js` (the feature list of the popup and the settings page). Publishing a release tagged `v<version>` builds and attaches both zips automatically.
+To try it, load the `extension/` folder in `chrome://extensions` (Load unpacked) or `about:debugging` in Firefox, and use the loupe in Pixels mode to see before and after. Publishing a release tagged `v<version>` builds and attaches both zips automatically.
 
 ## License
 

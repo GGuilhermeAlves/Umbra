@@ -128,13 +128,68 @@ A Umbra roda inteira no seu computador: sem estatísticas, sem servidores e sem 
 
 ## Desenvolvimento
 
-```sh
-bash scripts/pack.sh               # gera dist/umbra-<versão>-chrome.zip e -firefox.zip
-cd scripts && python3 make_icons.py   # ícones (o de 16 px é desenhado pixel a pixel em icon16.py)
-python3 hero.py                    # a imagem do topo, a partir das capturas em hero-src/
+### Estrutura
+
+```
+extension/
+  manifest.json            Manifest V3 (o pack.sh adapta para o Firefox)
+  _locales/en, pt_BR/      todos os textos da interface
+  src/
+    settings.js            padrões, configurações por site e leitura/gravação
+    background.js          service worker: instalação, Aurora, abas abertas, capturas da lupa
+    content.js             as funções nas páginas
+    content.css            as regras que as funções ligam e desligam
+    antiflash(-dark).css   a cobertura preta da Aurora
+    ui.js                  a lista de funções e os controles do popup e da página de ajustes
+    popup.*  options.*     o popup e a página de ajustes com a calibração
+scripts/                   pack.sh, ícones (icon_art.py, icon16.py, make_icons.py) e hero.py
+.github/workflows/         gera os zips quando sai uma release
 ```
 
-O código fica em `extension/`: `src/content.js` (as funções nas páginas), `src/content.css` (as regras que elas ligam e desligam) e `src/ui.js` (a lista de funções do popup e da página de ajustes). Publicar uma release com a tag `v<versão>` gera e anexa os dois zips automaticamente.
+### Como uma configuração chega na página
+
+1. **Onde fica salva** (`settings.js`). Tudo vai para o `storage.sync` em duas chaves. A `cfg` guarda só o que difere dos padrões (`DEFAULTS`). A `sites` guarda, para cada site (sem o `www.`), só o que difere da `cfg`. O valor que vale numa página é `{ ...DEFAULTS, ...cfg, ...sites[site] }`. A lista `SITE_KEYS` diz quais ajustes podem ser por site. Transições, zoom e atalho da lupa, por exemplo, valem para todos.
+2. **Quem grava** (`ui.js`). O popup e a página de ajustes montam os cartões a partir da mesma lista (`SCHEMA`). Cada clique atualiza a tela na hora, e a gravação espera 350 ms, porque o `storage.sync` só aceita cerca de duas gravações por segundo. No escopo "este site", a mudança vai para `sites`. O ↺ volta ao padrão, ou, num site, ao valor de todos os sites.
+3. **Quem aplica** (`content.js`). Roda em todas as páginas e frames desde o começo do carregamento (`document_start`). Quando o `storage` muda, ele recalcula as configurações e chama `apply()`, que liga ou desliga cada função.
+4. **Como aparece** (`content.css`). Nenhuma função muda o estilo dos elementos diretamente: elas põem atributos `data-umbra-*` no `<html>` (como `data-umbra-black`), e o `content.css` só age quando o atributo existe. Desligar é tirar o atributo.
+5. **As transições.** Toda mudança passa por `change()`, que põe `data-umbra-fading` no `<html>` no mesmo instante da mudança. Enquanto ele existe, uma regra faz cores, filtros e espessura do texto mudarem com fade. Ele sai quando o fade termina, para não interferir nas animações do próprio site.
+
+### As funções por dentro
+
+- **Correção do text fringing.** No Chromium, um elemento `<umbra-aa>` cobre a página com `backdrop-filter: url(#umbra-aa-noop)`, um filtro SVG (`feOffset` de 0 px) que não altera nada, mas faz o navegador desenhar o texto embaixo em cinza. Ele fica sempre como último filho do `<html>`, e o `MutationObserver` o recoloca lá se o site adicionar algo depois. No Firefox, o `<html>` recebe `filter: opacity(.9999)`.
+- **Contraste inteligente.** O texto é percorrido com `TreeWalker` e o elemento pai de cada trecho é marcado como claro (`data-umbra-t="l"`, luminância acima de 0,45) ou escuro (`"d"`). O escuro recebe `-webkit-text-stroke-width`. O claro guarda a cor original em `--umbra-r/g/b` e é redesenhado com `rgb(calc(var(--umbra-r) * var(--umbra-ld)) …)`. Assim, mudar o brilho é só trocar `--umbra-ld` no `<html>`.
+- **Eclipse.** Para cada elemento, lê o `background-color` e aceita os quase pretos neutros: canal mais claro até o limite escolhido (40 por padrão) e pouca diferença entre os canais. O mais escuro encontrado (`b`) vira 0, e cada canal `v` dos outros vira `(v − b) × L / (L − b)`, com `L` igual ao limite. O resultado vai em `--umbra-kb`, e por isso cartões e menus continuam se diferenciando do fundo. Se o site trocar de tema (mudança de `class` ou `data-theme` no `<html>` ou no `<body>`), tudo é refeito.
+- **Varredura.** Eclipse, Penumbra e contraste inteligente analisam a página aos poucos, em blocos de até 14 ms dentro do `requestIdleCallback`, para não travar a rolagem. Elementos novos entram na fila pelo `MutationObserver`.
+- **Penumbra.** Marca com `data-umbra-s` os elementos `fixed` ou `sticky` com pelo menos 1,5% da tela, ignorando vídeos, imagens, frames e camadas de tela cheia. Também refaz a busca quando a rolagem para, porque cabeçalhos "grudentos" só aparecem rolando.
+- **Logo dimming.** Só CSS: seletores da marca-d'água do YouTube (`.ytp-watermark`, `.iv-branding`…) com a opacidade escolhida.
+- **Corona e cursor parado.** Ouvem mouse, teclado, rolagem e toque. A Corona confere a cada 5 s se a aba está visível, se passou o tempo e se nenhum `<video>` ou `<audio>` está tocando. A tela dela é um Shadow DOM fechado, para o site não interferir.
+- **Aurora.** O `background.js` registra o `antiflash.css` com `scripting.registerContentScripts`, só nos sites em que ela está ligada (os outros entram em `excludeMatches`). Assim, um site com a Aurora desligada nunca recebe a cobertura. A cobertura é um `html::after` preto. O `content.js` a remove dois quadros depois do `DOMContentLoaded`, e uma animação CSS a remove sozinha depois de 1,6 s, caso o script falhe.
+- **Lupa.** Tira duas capturas com `tabs.captureVisibleTab`, pelo `background.js`: uma com o texto sem as mudanças da Umbra (desligadas por um instante) e outra com elas, com 560 ms de intervalo por causa do limite de capturas do navegador. Depois amplia as duas num `<canvas>`. Nos modos de painel, cada pixel é redesenhado como os subpixels daquele painel.
+- **Atalho.** É da própria extensão, não do navegador. É salvo como `Alt+Shift+KeyU` (usando o `KeyboardEvent.code`, que não muda com o layout do teclado). Se a tecla for apertada dentro de um frame, o pedido passa pelo `background.js` e chega na página principal.
+
+### Frames, abas abertas e atualizações
+
+- Dentro de frames, as configurações por site seguem o site da barra de endereço (`location.ancestorOrigins`). Corona, Penumbra e lupa rodam só na página principal.
+- Ao instalar ou atualizar, o `background.js` injeta o `content.css` e os scripts nas abas que já estavam abertas, para tudo funcionar sem recarregar.
+- Cada cópia do `content.js` recebe um número de geração (`window.__umbraGen`). Quando uma cópia nova chega, a antiga para de observar e remove a própria camada, em vez de brigar com a nova.
+
+### Adicionar uma função
+
+1. Coloque o padrão em `DEFAULTS` (`settings.js`) e, se puder variar por site, em `SITE_KEYS`.
+2. No `content.js`, crie um objeto com `set(on)` que só liga e desliga um atributo `data-umbra-*`, e chame-o dentro do `change()` em `apply()`.
+3. Escreva a regra no `content.css`, sempre começando por `html[data-umbra-…]`.
+4. Adicione o cartão no `SCHEMA` do `ui.js`, com os ajustes dele.
+5. Crie os textos `f_<chave>`, `f_<chave>_d` e `o_<ajuste>` nos dois `messages.json`.
+
+### Comandos
+
+```sh
+bash scripts/pack.sh                  # gera dist/umbra-<versão>-chrome.zip e -firefox.zip
+cd scripts && python3 make_icons.py   # ícones (o de 16 px é desenhado pixel a pixel em icon16.py)
+python3 hero.py                       # a imagem do topo, a partir das capturas em hero-src/
+```
+
+Para testar, carregue a pasta `extension/` em `chrome://extensions` (Carregar sem compactação) ou em `about:debugging` no Firefox, e use a lupa no modo Pixels para ver o antes e o depois. Publicar uma release com a tag `v<versão>` gera e anexa os dois zips automaticamente.
 
 ## Licença
 
