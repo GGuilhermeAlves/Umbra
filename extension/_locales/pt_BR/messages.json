@@ -21,34 +21,34 @@
     "message": "A lupa não funciona nesta página"
   },
   "f_text": {
-    "message": "Texto nítido"
+    "message": "Correção do text fringing"
   },
   "f_text_d": {
-    "message": "Tira o text fringing: as bordas coloridas das letras no OLED"
+    "message": "Sem bordas coloridas nas letras em WOLED e QD-OLED"
   },
   "f_black": {
     "message": "Eclipse"
   },
   "f_black_d": {
-    "message": "Preto de verdade: o quase preto dos sites escuros vira preto puro"
+    "message": "True black: o quase preto dos sites vira #000, com o pixel apagado"
   },
   "f_staticDim": {
     "message": "Penumbra"
   },
   "f_staticDim_d": {
-    "message": "Cabeçalhos e barras laterais que nunca saem do lugar ficam um pouco mais escuros"
+    "message": "Proteção contra burn-in: cabeçalhos e barras laterais estáticos ficam um pouco mais escuros"
   },
   "f_watermarks": {
-    "message": "Esmaecer logos de vídeos"
+    "message": "Logo dimming"
   },
   "f_watermarks_d": {
-    "message": "Logos de canais que ficam parados em cima dos vídeos do YouTube"
+    "message": "Esmaece logos estáticos de canais sobre os vídeos do YouTube"
   },
   "f_saver": {
     "message": "Corona"
   },
   "f_saver_d": {
-    "message": "Protetor de tela: a página parada escurece (nunca com vídeo tocando)"
+    "message": "Screen saver: a página parada escurece (nunca com vídeo tocando)"
   },
   "f_cursor": {
     "message": "Esconder o cursor parado"
@@ -60,7 +60,7 @@
     "message": "Aurora"
   },
   "f_antiflash_d": {
-    "message": "Anti-flash: as páginas surgem do preto em vez de dar um clarão branco"
+    "message": "Anti-flashbang: as páginas surgem do preto em vez do clarão branco"
   },
   "f_loupe": {
     "message": "Lupa de comparação"
@@ -219,7 +219,7 @@
     "message": "Pronto"
   },
   "calDoneText": {
-    "message": "Os ajustes do texto foram salvos. Cada um tem um botão ↺ em Texto nítido para voltar ao padrão."
+    "message": "Os ajustes do texto foram salvos. Cada um tem um botão ↺ em Correção do text fringing para voltar ao padrão."
   },
   "calAgain": {
     "message": "Começar de novo"

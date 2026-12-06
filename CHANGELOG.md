@@ -6,7 +6,7 @@
 - Every setting has a ↺ button to go back to its default (or, for a single site, to your setting for all sites), plus "Reset everything" on the settings page.
 - Loupe shortcut: Umbra now listens for its own shortcut (Alt+Shift+U by default), which you can change by clicking it and pressing the keys. It also works inside frames.
 - Tabs that were already open when Umbra was installed or updated get it right away, without reloading.
-- Features with their own names, in the eclipse theme: **Eclipse** (true black), **Penumbra** (dim fixed bars), **Corona** (screen saver) and **Aurora** (anti-flash).
+- Features with their own names, in the eclipse theme, next to the terms the OLED community uses: **Eclipse** (true black), **Penumbra** (burn-in protection for static elements), **Logo dimming**, **Corona** (screen saver) and **Aurora** (anti-flashbang).
 - New tagline and store description, and a README with real before/after captures of every feature.
 - Fix: after an update, the old copy of the page script retires instead of fighting the new one over the page.
 

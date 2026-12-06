@@ -38,38 +38,38 @@ Capturas do mesmo parágrafo, com a Umbra desligada e ligada. **Pixels coloridos
 
 ## Funções
 
-### Texto nítido
+### Correção do text fringing
 
 - **Sem text fringing:** o texto passa a ser suavizado em cinza. Essa é a correção e funciona igual em qualquer painel, sem configurar nada.
 - **Contraste inteligente:** o texto em cinza costuma parecer um pouco mais fino. Por padrão, o texto escuro ganha +0,2 px de espessura e o texto claro no preto perde 8% do brilho, que no OLED parece "vazar" para fora da letra. Os dois têm controle próprio.
 - **Calibração com antes → depois:** três rodadas que mostram o seu texto atual ao lado da opção em que você passa o mouse, com Voltar e Próximo e um resumo antes de aplicar.
 
-### Eclipse: preto de verdade
+### Eclipse: true black
 
 <p align="center"><a href="docs/demo-eclipse-pt_BR.png"><img src="docs/demo-eclipse-pt_BR.png" width="100%" alt="Página de vídeos escura cortada ao meio: à esquerda o fundo #0f0f0f, à direita #000; embaixo, o mapa de pixels acesos: 100% sem a Umbra, 46% com o Eclipse"></a></p>
 
 Sites escuros quase nunca usam preto: o fundo comum é #0f0f0f, #121212 ou #1a1a1b, e cada um desses pixels fica aceso no OLED. O Eclipse leva esses fundos para #000. Os cinzas um pouco mais claros (cartões, menus) descem junto, mantendo a diferença entre eles, então a página não vira um bloco preto sem divisões. Nessa página de exemplo, os pixels acesos caem de **100% para 46%**. Um controle define até que tom ainda conta como quase preto. Subindo esse valor, o Eclipse pega também cinzas como o do Discord (#313338).
 
-### Penumbra e logos de vídeo
+### Penumbra: proteção contra burn-in, e logo dimming
 
 <p align="center"><a href="docs/demo-penumbra-pt_BR.png"><img src="docs/demo-penumbra-pt_BR.png" width="100%" alt="Página de vídeo antes e depois: a logo do canal sobre o vídeo fica quase transparente, e o cabeçalho e a barra lateral fixos ficam 15% mais escuros"></a></p>
 
 O que fica sempre no mesmo lugar da tela é o que marca o OLED com o tempo.
 
-- **Penumbra:** cabeçalhos e barras laterais fixos ficam um pouco mais escuros (15% por padrão, de 5% a 40%). A Umbra só mexe no que é fixo e ocupa uma área de verdade. Players e janelas em tela cheia ficam de fora.
-- **Logos de vídeo:** a marca-d'água do canal que fica parada em cima dos vídeos do YouTube fica com 15% da visibilidade (ajustável).
+- **Penumbra (elementos estáticos):** cabeçalhos e barras laterais fixos ficam um pouco mais escuros (15% por padrão, de 5% a 40%). A Umbra só mexe no que é fixo e ocupa uma área de verdade. Players e janelas em tela cheia ficam de fora.
+- **Logo dimming:** a logo estática do canal que fica parada em cima dos vídeos do YouTube fica com 15% da visibilidade (ajustável).
 
-### Corona: protetor de tela
+### Corona: screen saver
 
 <p align="center"><a href="docs/demo-corona-pt_BR.png"><img src="docs/demo-corona-pt_BR.png" width="100%" alt="Uma página parada e, ao lado, a mesma aba escurecida pela Corona: fundo preto com um eclipse"></a></p>
 
 Se uma página fica parada por 5 minutos (de 1 a 30), sem nada tocando, ela escurece até o preto e mostra um eclipse se movendo bem devagar, para nunca deixar nada parado no mesmo ponto. Qualquer movimento do mouse ou tecla traz a página de volta, e o clique que acorda não chega a clicar em nada da página.
 
-### Aurora: sem clarão ao carregar
+### Aurora: anti-flashbang
 
 <p align="center"><a href="docs/demo-aurora-pt_BR.png"><img src="docs/demo-aurora-pt_BR.png" width="100%" alt="Quadros capturados durante o carregamento de uma página branca: sem Aurora ela aparece branca de uma vez; com Aurora ela surge do preto em cerca de 350 ms"></a></p>
 
-Quadros reais do carregamento de uma página branca. Sem a Aurora, ela aparece inteira de uma vez; com a Aurora, ela surge do preto em cerca de 350 ms. Por padrão, só age quando o sistema está no tema escuro, que é quando o clarão incomoda.
+Quadros reais do carregamento de uma página branca. Sem a Aurora, ela aparece inteira de uma vez (o famoso "flashbang"); com a Aurora, ela surge do preto em cerca de 350 ms. Por padrão, só age quando o sistema está no tema escuro, que é quando o clarão incomoda.
 
 ### Cursor parado
 

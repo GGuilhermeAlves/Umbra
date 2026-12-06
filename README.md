@@ -38,7 +38,7 @@ Captures of the same paragraph with Umbra off and on. **Coloured pixels** are te
 
 ## Features
 
-### Sharp text
+### Text fringing fix
 
 - **No text fringing:** text is smoothed in grey. This is the fix and it works the same on any panel, with nothing to set up.
 - **Smart contrast:** grey-smoothed text tends to look a little thinner. By default dark text gets +0.2 px of weight and light text on black loses 8% of its brightness, which on OLED seems to bleed past the letter. Each has its own control.
@@ -50,14 +50,14 @@ Captures of the same paragraph with Umbra off and on. **Coloured pixels** are te
 
 Dark sites almost never use black: the usual background is #0f0f0f, #121212 or #1a1a1b, and every one of those pixels stays lit on an OLED. Eclipse brings those backgrounds down to #000. Slightly lighter greys (cards, menus) come down with it and keep their distance from each other, so the page doesn't turn into one black block. On this example page, lit pixels drop from **100% to 46%**. A control sets how light a grey still counts as near-black. Raise it and Eclipse also catches greys like Discord's #313338.
 
-### Penumbra and video logos
+### Penumbra: burn-in protection, and logo dimming
 
 <p align="center"><a href="docs/demo-penumbra-en.png"><img src="docs/demo-penumbra-en.png" width="100%" alt="A video page before and after: the channel logo over the video becomes almost transparent, and the fixed header and sidebar become 15% darker"></a></p>
 
 What sits in the same place on screen is what marks an OLED over time.
 
-- **Penumbra:** fixed headers and sidebars get a little darker (15% by default, 5% to 40%). Umbra only touches what is fixed and takes up real space. Players and full-screen layers are left alone.
-- **Video logos:** the channel watermark sitting on top of YouTube videos keeps 15% of its visibility (adjustable).
+- **Penumbra (static elements):** fixed headers and sidebars get a little darker (15% by default, 5% to 40%). Umbra only touches what is fixed and takes up real space. Players and full-screen layers are left alone.
+- **Logo dimming:** the static channel logo sitting on top of YouTube videos keeps 15% of its visibility (adjustable).
 
 ### Corona: screen saver
 
@@ -65,11 +65,11 @@ What sits in the same place on screen is what marks an OLED over time.
 
 When a page sits untouched for 5 minutes (1 to 30) with nothing playing, it fades to black and shows an eclipse drifting very slowly, so nothing stays in the same spot. Any mouse movement or key brings the page back, and the click that wakes it never reaches the page.
 
-### Aurora: no flash while loading
+### Aurora: anti-flashbang
 
 <p align="center"><a href="docs/demo-aurora-en.png"><img src="docs/demo-aurora-en.png" width="100%" alt="Frames captured while a white page loads: without Aurora it appears white all at once; with Aurora it rises from black in about 350 ms"></a></p>
 
-Real frames from a white page loading. Without Aurora it appears all at once; with Aurora it rises from black in about 350 ms. By default it only acts while the system is in dark mode, which is when the flash hurts.
+Real frames from a white page loading. Without Aurora it appears all at once (the "flashbang"); with Aurora it rises from black in about 350 ms. By default it only acts while the system is in dark mode, which is when the flash hurts.
 
 ### Idle cursor
 

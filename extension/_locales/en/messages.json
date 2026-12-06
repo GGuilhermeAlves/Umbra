@@ -21,28 +21,28 @@
     "message": "The loupe doesn't work on this page"
   },
   "f_text": {
-    "message": "Sharp text"
+    "message": "Text fringing fix"
   },
   "f_text_d": {
-    "message": "Removes text fringing: the coloured edges around letters on OLED"
+    "message": "No more coloured edges around letters on WOLED and QD-OLED"
   },
   "f_black": {
     "message": "Eclipse"
   },
   "f_black_d": {
-    "message": "True black: the near-black of dark sites becomes real black"
+    "message": "True black: near-black backgrounds become pure #000, with the pixels off"
   },
   "f_staticDim": {
     "message": "Penumbra"
   },
   "f_staticDim_d": {
-    "message": "Fixed headers and sidebars that never move get a little darker"
+    "message": "Burn-in protection: static headers and sidebars get a little darker"
   },
   "f_watermarks": {
-    "message": "Fade video logos"
+    "message": "Logo dimming"
   },
   "f_watermarks_d": {
-    "message": "Channel logos that sit on top of YouTube videos"
+    "message": "Fades static channel logos on top of YouTube videos"
   },
   "f_saver": {
     "message": "Corona"
@@ -60,7 +60,7 @@
     "message": "Aurora"
   },
   "f_antiflash_d": {
-    "message": "Anti-flash: pages rise from black instead of flashing white"
+    "message": "Anti-flashbang: pages rise from black instead of flashing white"
   },
   "f_loupe": {
     "message": "Comparison loupe"
@@ -219,7 +219,7 @@
     "message": "Done"
   },
   "calDoneText": {
-    "message": "Your text settings are saved. Each one has a ↺ button under Sharp text to go back to the default."
+    "message": "Your text settings are saved. Each one has a ↺ button under Text fringing fix to go back to the default."
   },
   "calAgain": {
     "message": "Start over"
