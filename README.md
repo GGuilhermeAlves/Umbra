@@ -2,7 +2,7 @@
   <img src="docs/icon-512.png" width="112" alt="Umbra icon: a pixel-art total eclipse" style="image-rendering: pixelated">
 </p>
 <h1 align="center">Umbra</h1>
-<p align="center"><b>No colour fringe on letters. No grey where black should be.</b></p>
+<p align="center"><b>No text fringing. No grey where black should be.</b></p>
 <p align="center">
   <a href="https://github.com/GGuilhermeAlves/Umbra/releases/latest"><img src="https://img.shields.io/github/v/release/GGuilhermeAlves/Umbra?label=release&color=1c1c1c" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Chromium-120%2B-1c1c1c?logo=googlechrome&logoColor=white" alt="Chromium 120+">
@@ -11,13 +11,13 @@
 </p>
 <p align="center">
   <b>English</b> · <a href="README.pt-BR.md">Português (Brasil)</a><br>
-  <a href="#install">Install</a> · <a href="#the-colour-fringe">The colour fringe</a> · <a href="#features">Features</a> · <a href="#which-screens-benefit">Screens</a> · <a href="#how-it-works">How it works</a> · <a href="#limits">Limits</a> · <a href="#privacy">Privacy</a>
+  <a href="#install">Install</a> · <a href="#text-fringing">Text fringing</a> · <a href="#features">Features</a> · <a href="#which-screens-benefit">Screens</a> · <a href="#how-it-works">How it works</a> · <a href="#limits">Limits</a> · <a href="#privacy">Privacy</a>
 </p>
 
 <p align="center"><a href="docs/hero-en.png"><img src="docs/hero-en.png" width="100%" alt="The word Umbra enlarged pixel by pixel: on the left with ClearType's orange and blue edges on a #141414 background, on the right in grey on true black, with a total eclipse in the sky"></a></p>
 <p align="center"><sub>The word is a real capture from Chrome with colour smoothing (like ClearType), enlarged. Left: text as ClearType draws it. Right: with Umbra.</sub></p>
 
-Windows draws text for an LCD, with red, green and blue subpixels side by side. On WOLED and QD-OLED panels, the colour meant to sharpen each letter becomes an orange edge on one side and a bluish one on the other. Umbra has the browser draw letters in shades of grey, turns the #0f0f0f of dark themes into real #000 (an OLED pixel switched off) and looks after the panel against burn-in. Every feature has its own switch and its own settings, for all sites or just one.
+Windows draws text for an LCD, with red, green and blue subpixels side by side. On WOLED and QD-OLED panels, the colour meant to sharpen each letter becomes an orange edge on one side and a bluish one on the other: that's text fringing. Umbra has the browser draw letters in shades of grey, turns the #0f0f0f of dark themes into real #000 (an OLED pixel switched off) and looks after the panel against burn-in. Every feature has its own switch and its own settings, for all sites or just one.
 
 ## Install
 
@@ -30,7 +30,7 @@ Runs in **Chrome, Edge, Brave, Opera, Vivaldi** (Chromium 120+) and **Firefox 14
 
 On install, a welcome page opens with the text calibration (you can skip it). Tabs that were already open get Umbra right away, without reloading.
 
-## The colour fringe
+## Text fringing
 
 <p align="center"><a href="docs/demo-text-en.png"><img src="docs/demo-text-en.png" width="100%" alt="A paragraph of light text on black and dark text on light, before and after Umbra, with the letters enlarged: 7,652 coloured pixels before and 0 after; below, a simulation of how a WOLED and a QD-OLED light each version"></a></p>
 
@@ -40,7 +40,7 @@ Captures of the same paragraph with Umbra off and on. **Coloured pixels** are te
 
 ### Sharp text
 
-- **No coloured edges:** text is smoothed in grey. This is the fringe fix and it works the same on any panel, with nothing to set up.
+- **No text fringing:** text is smoothed in grey. This is the fix and it works the same on any panel, with nothing to set up.
 - **Smart contrast:** grey-smoothed text tends to look a little thinner. By default dark text gets +0.2 px of weight and light text on black loses 8% of its brightness, which on OLED seems to bleed past the letter. Each has its own control.
 - **Before → after calibration:** three rounds showing your text as it is now next to the option you hover, with Back and Next and a review before applying.
 
@@ -95,9 +95,9 @@ The mouse pointer disappears after 3 seconds without moving (1 to 10) and comes 
 
 | Panel | Where you find it | What to expect |
 |---|---|---|
-| WOLED (red, white, blue and green in a row) | Monitors and TVs with LG Display panels | The text fringe goes away. Eclipse, Penumbra and Corona help against burn-in. |
-| QD-OLED (triangular subpixels) | Monitors with Samsung Display panels | The side fringe goes away. A much milder edge from the panel's own shape can remain above and below letters. |
-| OLED with RGB subpixels in a row | Some laptops and newer panels | ClearType already matches the panel, so the fringe is small. The other features apply the same. |
+| WOLED (red, white, blue and green in a row) | Monitors and TVs with LG Display panels | Text fringing goes away. Eclipse, Penumbra and Corona help against burn-in. |
+| QD-OLED (triangular subpixels) | Monitors with Samsung Display panels | The side fringing goes away. A much milder edge from the panel's own shape can remain above and below letters. |
+| OLED with RGB subpixels in a row | Some laptops and newer panels | ClearType already matches the panel, so fringing is small. The other features apply the same. |
 | macOS (any screen) | — | macOS already draws text in grey. Smart contrast and the other features still apply. |
 
 ## How it works

@@ -3,7 +3,7 @@
     "message": "Umbra"
   },
   "extDesc": {
-    "message": "Removes the colour fringe around text on WOLED and QD-OLED screens, turns near-black into true black and guards the panel against burn-in. Every feature switches and tunes per site."
+    "message": "Removes text fringing (the colour edges around letters) on WOLED and QD-OLED screens, turns near-black into true black and guards the panel against burn-in. Every feature switches and tunes per site."
   },
   "saverHint": {
     "message": "Umbra dimmed this page to protect your screen. Move the mouse to come back."
@@ -24,7 +24,7 @@
     "message": "Sharp text"
   },
   "f_text_d": {
-    "message": "Removes the coloured edges around letters on OLED screens"
+    "message": "Removes text fringing: the coloured edges around letters on OLED"
   },
   "f_black": {
     "message": "Eclipse"
@@ -177,7 +177,7 @@
     "message": "Off for $1"
   },
   "tagline": {
-    "message": "No colour fringe on letters. No grey where black should be."
+    "message": "No text fringing. No grey where black should be."
   },
   "welcomeTitle": {
     "message": "Welcome to Umbra"

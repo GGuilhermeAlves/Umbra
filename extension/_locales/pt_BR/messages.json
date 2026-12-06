@@ -3,7 +3,7 @@
     "message": "Umbra"
   },
   "extDesc": {
-    "message": "Tira a franja colorida das letras em telas WOLED e QD-OLED, troca o quase preto por preto puro e protege o painel contra burn-in. Cada função liga, desliga e se ajusta por site."
+    "message": "Tira o text fringing (a franja colorida das letras) em telas WOLED e QD-OLED, troca o quase preto por preto puro e protege o painel contra burn-in. Cada função liga, desliga e se ajusta por site."
   },
   "saverHint": {
     "message": "A Umbra escureceu esta página para proteger sua tela. Mexa o mouse para voltar."
@@ -24,7 +24,7 @@
     "message": "Texto nítido"
   },
   "f_text_d": {
-    "message": "Tira as bordas coloridas das letras em telas OLED"
+    "message": "Tira o text fringing: as bordas coloridas das letras no OLED"
   },
   "f_black": {
     "message": "Eclipse"
@@ -177,7 +177,7 @@
     "message": "Desligada em $1"
   },
   "tagline": {
-    "message": "Sem franja colorida nas letras. Sem cinza no lugar do preto."
+    "message": "Sem text fringing nas letras. Sem cinza no lugar do preto."
   },
   "welcomeTitle": {
     "message": "Boas-vindas à Umbra"

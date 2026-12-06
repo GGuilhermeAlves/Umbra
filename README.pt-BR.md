@@ -2,7 +2,7 @@
   <img src="docs/icon-512.png" width="112" alt="Ícone da Umbra: um eclipse total em pixel art" style="image-rendering: pixelated">
 </p>
 <h1 align="center">Umbra</h1>
-<p align="center"><b>Sem franja colorida nas letras. Sem cinza no lugar do preto.</b></p>
+<p align="center"><b>Sem text fringing nas letras. Sem cinza no lugar do preto.</b></p>
 <p align="center">
   <a href="https://github.com/GGuilhermeAlves/Umbra/releases/latest"><img src="https://img.shields.io/github/v/release/GGuilhermeAlves/Umbra?label=release&color=1c1c1c" alt="Última versão"></a>
   <img src="https://img.shields.io/badge/Chromium-120%2B-1c1c1c?logo=googlechrome&logoColor=white" alt="Chromium 120+">
@@ -11,13 +11,13 @@
 </p>
 <p align="center">
   <a href="README.md">English</a> · <b>Português (Brasil)</b><br>
-  <a href="#instalação">Instalação</a> · <a href="#a-franja-colorida">A franja colorida</a> · <a href="#funções">Funções</a> · <a href="#quais-telas-se-beneficiam">Telas</a> · <a href="#como-funciona">Como funciona</a> · <a href="#limites">Limites</a> · <a href="#privacidade">Privacidade</a>
+  <a href="#instalação">Instalação</a> · <a href="#text-fringing-a-franja-colorida">Text fringing</a> · <a href="#funções">Funções</a> · <a href="#quais-telas-se-beneficiam">Telas</a> · <a href="#como-funciona">Como funciona</a> · <a href="#limites">Limites</a> · <a href="#privacidade">Privacidade</a>
 </p>
 
 <p align="center"><a href="docs/hero-pt_BR.png"><img src="docs/hero-pt_BR.png" width="100%" alt="A palavra Umbra ampliada pixel a pixel: à esquerda com bordas laranja e azuis do ClearType sobre fundo #141414, à direita em cinza sobre preto puro, com um eclipse total no céu"></a></p>
 <p align="center"><sub>A palavra é uma captura real do Chrome com suavização colorida (como a do ClearType), ampliada. À esquerda, o texto como sai do ClearType; à direita, com a Umbra.</sub></p>
 
-O Windows desenha o texto pensando num monitor LCD, com os subpixels vermelho, verde e azul lado a lado. Em painéis WOLED e QD-OLED, essa cor que deveria afinar cada letra vira uma borda laranja de um lado e azulada do outro. A Umbra faz o navegador desenhar as letras em tons de cinza, troca o #0f0f0f dos temas escuros por #000 de verdade (pixel do OLED apagado) e cuida do painel contra burn-in. Cada função tem o próprio botão, ajustes próprios e vale para todos os sites ou só para um.
+O Windows desenha o texto pensando num monitor LCD, com os subpixels vermelho, verde e azul lado a lado. Em painéis WOLED e QD-OLED, essa cor que deveria afinar cada letra vira uma borda laranja de um lado e azulada do outro: é o chamado text fringing. A Umbra faz o navegador desenhar as letras em tons de cinza, troca o #0f0f0f dos temas escuros por #000 de verdade (pixel do OLED apagado) e cuida do painel contra burn-in. Cada função tem o próprio botão, ajustes próprios e vale para todos os sites ou só para um.
 
 ## Instalação
 
@@ -30,7 +30,7 @@ Funciona no **Chrome, Edge, Brave, Opera, Vivaldi** (Chromium 120+) e no **Firef
 
 Ao instalar, abre uma página de boas-vindas com a calibração do texto (dá para pular). As abas que já estavam abertas recebem a Umbra na hora, sem precisar recarregar.
 
-## A franja colorida
+## Text fringing (a franja colorida)
 
 <p align="center"><a href="docs/demo-text-pt_BR.png"><img src="docs/demo-text-pt_BR.png" width="100%" alt="Parágrafo com texto claro no preto e escuro no claro, antes e depois da Umbra, com as letras ampliadas: 7.652 pixels coloridos antes e 0 depois; embaixo, a simulação de como um WOLED e um QD-OLED acendem cada versão"></a></p>
 
@@ -40,7 +40,7 @@ Capturas do mesmo parágrafo, com a Umbra desligada e ligada. **Pixels coloridos
 
 ### Texto nítido
 
-- **Sem bordas coloridas:** o texto passa a ser suavizado em cinza. Essa é a correção da franja e funciona igual em qualquer painel, sem configurar nada.
+- **Sem text fringing:** o texto passa a ser suavizado em cinza. Essa é a correção e funciona igual em qualquer painel, sem configurar nada.
 - **Contraste inteligente:** o texto em cinza costuma parecer um pouco mais fino. Por padrão, o texto escuro ganha +0,2 px de espessura e o texto claro no preto perde 8% do brilho, que no OLED parece "vazar" para fora da letra. Os dois têm controle próprio.
 - **Calibração com antes → depois:** três rodadas que mostram o seu texto atual ao lado da opção em que você passa o mouse, com Voltar e Próximo e um resumo antes de aplicar.
 

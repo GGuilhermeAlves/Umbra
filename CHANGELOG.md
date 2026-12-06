@@ -14,7 +14,7 @@
 
 First release.
 
-- Sharp text: grey text smoothing instead of coloured edges (Chromium and Firefox), smart contrast for light and dark text, and a three-round calibration on first run.
+- Sharp text: no more text fringing, with grey text smoothing instead of coloured edges (Chromium and Firefox), smart contrast for light and dark text, and a three-round calibration on first run.
 - True black: near-black backgrounds of dark sites become black, keeping the difference between darker and lighter greys.
 - Burn-in care: dim fixed headers and sidebars, fade YouTube channel logos, a screen saver for pages left untouched, and hide the idle cursor.
 - Anti-flash: pages fade in from black instead of flashing white.
