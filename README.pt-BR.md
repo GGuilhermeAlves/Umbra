@@ -73,7 +73,9 @@ Quadros reais do carregamento de uma página branca. Sem a Aurora, ela aparece i
 
 ### Cursor parado
 
-O ponteiro do mouse some depois de 3 segundos parado (de 1 a 10) e volta no primeiro movimento. Isso evita mais um ponto fixo no meio da tela em vídeos e leituras longas.
+<p align="center"><a href="docs/demo-cursor-pt_BR.png"><img src="docs/demo-cursor-pt_BR.png" width="100%" alt="A mesma página de vídeo com o cursor do mouse sobre o vídeo e, 3 segundos depois, sem ele"></a></p>
+
+O ponteiro do mouse some depois de 3 segundos parado (de 1 a 10) e volta no primeiro movimento. Isso evita mais um ponto fixo no meio da tela em vídeos e leituras longas. O ponteiro não aparece em capturas de tela, então ele está desenhado na imagem.
 
 ### Lupa de comparação
 

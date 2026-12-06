@@ -73,7 +73,9 @@ Real frames from a white page loading. Without Aurora it appears all at once (th
 
 ### Idle cursor
 
-The mouse pointer disappears after 3 seconds without moving (1 to 10) and comes back on the first movement. That keeps one more fixed spot out of the middle of the screen during videos and long reads.
+<p align="center"><a href="docs/demo-cursor-en.png"><img src="docs/demo-cursor-en.png" width="100%" alt="The same video page with the mouse pointer over the video and, 3 seconds later, without it"></a></p>
+
+The mouse pointer disappears after 3 seconds without moving (1 to 10) and comes back on the first movement. That keeps one more fixed spot out of the middle of the screen during videos and long reads. Screenshots never include the pointer, so it's drawn into the image.
 
 ### Comparison loupe
 
