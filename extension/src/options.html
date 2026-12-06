@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Umbra</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="content.css">
+  <link rel="stylesheet" href="controls.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <main>
+    <header class="top">
+      <img src="../icons/icon128.png" alt="" class="logo">
+      <div><h1>Umbra</h1><p data-i18n="tagline"></p></div>
+    </header>
+
+    <section class="panel welcome" id="welcome" hidden>
+      <h2 data-i18n="welcomeTitle"></h2>
+      <p data-i18n="welcomeText"></p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="goCal" data-i18n="welcomeCalibrate"></button>
+        <button type="button" class="btn" id="skipCal" data-i18n="welcomeSkip"></button>
+      </div>
+    </section>
+
+    <section class="panel" id="calibrate">
+      <div class="cal-head">
+        <h2 data-i18n="calTitle"></h2>
+        <div class="dots"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="stage" id="stage"></div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><h2 data-i18n="featuresTitle"></h2><button type="button" class="link" id="resetAll" data-i18n="resetAll"></button></div>
+      <p class="sub" data-i18n="featuresSub"></p>
+      <div id="cards"></div>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="sitesTitle"></h2>
+      <p class="sub" data-i18n="sitesSub"></p>
+      <ul id="sites"></ul>
+    </section>
+
+    <footer><span data-i18n="privacyLine"></span></footer>
+  </main>
+  <umbra-aa id="aa" hidden><svg width="0" height="0" style="position:absolute"><filter id="umbra-aa-noop"><feOffset dx="0" dy="0"/></filter></svg></umbra-aa>
+  <script src="settings.js"></script>
+  <script src="ui.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

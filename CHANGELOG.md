@@ -1,0 +1,23 @@
+# Changelog
+
+## 1.0.1 — 2026-12-06
+
+- Calibration always shows before → after: your text as it is now next to the option you hover or pick, with the options below, Back and Next buttons, and a before/after review before applying. Your current value is always one of the options.
+- Every setting has a ↺ button to go back to its default (or, for a single site, to your setting for all sites), plus "Reset everything" on the settings page.
+- Loupe shortcut: Umbra now listens for its own shortcut (Alt+Shift+U by default), which you can change by clicking it and pressing the keys. It also works inside frames.
+- Tabs that were already open when Umbra was installed or updated get it right away, without reloading.
+- Features with their own names, in the eclipse theme: **Eclipse** (true black), **Penumbra** (dim fixed bars), **Corona** (screen saver) and **Aurora** (anti-flash).
+- New tagline and store description, and a README with real before/after captures of every feature.
+- Fix: after an update, the old copy of the page script retires instead of fighting the new one over the page.
+
+## 1.0.0 — 2026-12-06
+
+First release.
+
+- Sharp text: grey text smoothing instead of coloured edges (Chromium and Firefox), smart contrast for light and dark text, and a three-round calibration on first run.
+- True black: near-black backgrounds of dark sites become black, keeping the difference between darker and lighter greys.
+- Burn-in care: dim fixed headers and sidebars, fade YouTube channel logos, a screen saver for pages left untouched, and hide the idle cursor.
+- Anti-flash: pages fade in from black instead of flashing white.
+- Comparison loupe (Alt+Shift+U) with before/after halves and RGB, WOLED and QD-OLED subpixel views.
+- Every feature can be switched and tuned globally or per site; every change fades smoothly.
+- English and Portuguese.

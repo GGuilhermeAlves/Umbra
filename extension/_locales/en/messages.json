@@ -1,0 +1,308 @@
+{
+  "extName": {
+    "message": "Umbra"
+  },
+  "extDesc": {
+    "message": "Removes the colour fringe around text on WOLED and QD-OLED screens, turns near-black into true black and guards the panel against burn-in. Every feature switches and tunes per site."
+  },
+  "saverHint": {
+    "message": "Umbra dimmed this page to protect your screen. Move the mouse to come back."
+  },
+  "loupeBefore": {
+    "message": "Before"
+  },
+  "loupeAfter": {
+    "message": "Umbra"
+  },
+  "loupeWait": {
+    "message": "Updating…"
+  },
+  "loupeNoPage": {
+    "message": "The loupe doesn't work on this page"
+  },
+  "f_text": {
+    "message": "Sharp text"
+  },
+  "f_text_d": {
+    "message": "Removes the coloured edges around letters on OLED screens"
+  },
+  "f_black": {
+    "message": "Eclipse"
+  },
+  "f_black_d": {
+    "message": "True black: the near-black of dark sites becomes real black"
+  },
+  "f_staticDim": {
+    "message": "Penumbra"
+  },
+  "f_staticDim_d": {
+    "message": "Fixed headers and sidebars that never move get a little darker"
+  },
+  "f_watermarks": {
+    "message": "Fade video logos"
+  },
+  "f_watermarks_d": {
+    "message": "Channel logos that sit on top of YouTube videos"
+  },
+  "f_saver": {
+    "message": "Corona"
+  },
+  "f_saver_d": {
+    "message": "Screen saver: a page left untouched fades to black (never while media plays)"
+  },
+  "f_cursor": {
+    "message": "Hide idle cursor"
+  },
+  "f_cursor_d": {
+    "message": "The mouse pointer disappears when you stop moving it"
+  },
+  "f_antiflash": {
+    "message": "Aurora"
+  },
+  "f_antiflash_d": {
+    "message": "Anti-flash: pages rise from black instead of flashing white"
+  },
+  "f_loupe": {
+    "message": "Comparison loupe"
+  },
+  "f_loupe_d": {
+    "message": "Zooms in on the text, before and after Umbra"
+  },
+  "f_fade": {
+    "message": "Smooth transitions"
+  },
+  "f_fade_d": {
+    "message": "Changes fade in and out instead of jumping"
+  },
+  "o_enabled": {
+    "message": "Umbra"
+  },
+  "o_smart": {
+    "message": "Smart contrast"
+  },
+  "o_smart_d": {
+    "message": "Dark text a touch bolder, light text a touch calmer"
+  },
+  "o_darkWeight": {
+    "message": "Dark text thickness"
+  },
+  "o_lightWeight": {
+    "message": "Light text thickness"
+  },
+  "o_lightDim": {
+    "message": "Light text brightness reduction"
+  },
+  "o_blackLevel": {
+    "message": "What counts as near-black"
+  },
+  "o_blackLevel_d": {
+    "message": "Higher also catches dark greys, like Discord’s"
+  },
+  "o_staticAmount": {
+    "message": "How much darker"
+  },
+  "o_watermarkOpacity": {
+    "message": "Logo visibility"
+  },
+  "o_saverMinutes": {
+    "message": "Turn on after"
+  },
+  "o_cursorSeconds": {
+    "message": "Hide after"
+  },
+  "o_antiflashDarkOnly": {
+    "message": "Only when the system is in dark mode"
+  },
+  "o_loupeZoom": {
+    "message": "Zoom"
+  },
+  "o_loupeSim": {
+    "message": "Show the pixels as"
+  },
+  "o_loupeSim_d": {
+    "message": "The subpixel options draw each pixel as your panel lights it"
+  },
+  "o_fadeMs": {
+    "message": "Duration"
+  },
+  "sim_none": {
+    "message": "Pixels"
+  },
+  "sim_rgb": {
+    "message": "RGB (LCD)"
+  },
+  "sim_woled": {
+    "message": "WOLED"
+  },
+  "sim_qdoled": {
+    "message": "QD-OLED"
+  },
+  "b_calibrate": {
+    "message": "Calibrate for my eyes…"
+  },
+  "b_openLoupe": {
+    "message": "Open the loupe on this page"
+  },
+  "unitMin": {
+    "message": "$1 min"
+  },
+  "unitSec": {
+    "message": "$1 s"
+  },
+  "unitMs": {
+    "message": "$1 ms"
+  },
+  "scopeAll": {
+    "message": "All sites"
+  },
+  "scopeHint": {
+    "message": "Changes here only apply to $1"
+  },
+  "resetSite": {
+    "message": "Reset"
+  },
+  "moreSettings": {
+    "message": "More settings and calibration"
+  },
+  "statusNoSite": {
+    "message": "Umbra doesn't run on this page"
+  },
+  "statusOff": {
+    "message": "Off everywhere"
+  },
+  "statusOn": {
+    "message": "On for $1"
+  },
+  "statusSiteOff": {
+    "message": "Off for $1"
+  },
+  "tagline": {
+    "message": "No colour fringe on letters. No grey where black should be."
+  },
+  "welcomeTitle": {
+    "message": "Welcome to Umbra"
+  },
+  "welcomeText": {
+    "message": "Umbra is already working on every site. Take 30 seconds to tune the text for your screen and your eyes: three rounds, pick the sample that reads best."
+  },
+  "welcomeCalibrate": {
+    "message": "Calibrate the text"
+  },
+  "welcomeSkip": {
+    "message": "Maybe later"
+  },
+  "calTitle": {
+    "message": "Calibrate the text"
+  },
+  "cal1": {
+    "message": "Dark text on a light page"
+  },
+  "cal1d": {
+    "message": "Which one reads best? Look at the thin letters."
+  },
+  "cal2": {
+    "message": "Light text on black"
+  },
+  "cal2d": {
+    "message": "Which one is sharpest, without looking blurry or bold?"
+  },
+  "cal3": {
+    "message": "Brightness of light text"
+  },
+  "cal3d": {
+    "message": "On OLED, white letters can glow. Pick the most comfortable."
+  },
+  "calSample": {
+    "message": "Sphinx of black quartz, judge my vow. The quick brown fox jumps over the lazy dog — 0123456789."
+  },
+  "calDone": {
+    "message": "Done"
+  },
+  "calDoneText": {
+    "message": "Your text settings are saved. Each one has a ↺ button under Sharp text to go back to the default."
+  },
+  "calAgain": {
+    "message": "Start over"
+  },
+  "calSeeFeatures": {
+    "message": "See all features"
+  },
+  "featuresTitle": {
+    "message": "Features"
+  },
+  "featuresSub": {
+    "message": "Everything can be turned on and off. To change a single site, use the popup on that site."
+  },
+  "sitesTitle": {
+    "message": "Sites with their own settings"
+  },
+  "sitesSub": {
+    "message": "Changes you made for a single site in the popup."
+  },
+  "sitesEmpty": {
+    "message": "None yet."
+  },
+  "siteAllOff": {
+    "message": "Umbra off on this site"
+  },
+  "on": {
+    "message": "on"
+  },
+  "off": {
+    "message": "off"
+  },
+  "privacyLine": {
+    "message": "Umbra works entirely on your computer. No analytics, no servers."
+  },
+  "resetOne": {
+    "message": "Back to default"
+  },
+  "resetAll": {
+    "message": "Reset everything"
+  },
+  "resetAllConfirm": {
+    "message": "Click again to reset everything"
+  },
+  "o_loupeKey": {
+    "message": "Shortcut"
+  },
+  "o_loupeKey_d": {
+    "message": "Click and press the keys. Backspace removes it."
+  },
+  "keysPress": {
+    "message": "Press the keys…"
+  },
+  "keysNone": {
+    "message": "None"
+  },
+  "keysNeedMod": {
+    "message": "Use Ctrl, Alt or ⌘ too"
+  },
+  "calNow": {
+    "message": "Now"
+  },
+  "calAfter": {
+    "message": "After"
+  },
+  "calPick": {
+    "message": "Options — hover to preview, click to choose"
+  },
+  "calCurrent": {
+    "message": "current"
+  },
+  "calBack": {
+    "message": "Back"
+  },
+  "calNext": {
+    "message": "Next"
+  },
+  "calReview": {
+    "message": "Before and after"
+  },
+  "calReviewText": {
+    "message": "Your text today next to the choices you made. Apply to save them."
+  },
+  "calApply": {
+    "message": "Apply"
+  }
+}

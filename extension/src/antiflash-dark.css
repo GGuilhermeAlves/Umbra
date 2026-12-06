@@ -1,0 +1,11 @@
+/* Same as antiflash.css, only while the system uses a dark theme. */
+@media (prefers-color-scheme: dark) {
+html::after {
+  content: ""; position: fixed; inset: 0; z-index: 2147483647; pointer-events: none;
+  background: #000; opacity: 1;
+  animation: umbra-af-out .5s ease 1.6s forwards;
+}
+html[data-umbra-af="go"]::after { animation: umbra-af-out var(--umbra-af-ms, .35s) ease forwards; }
+html[data-umbra-af="done"]::after { content: none; }
+}
+@keyframes umbra-af-out { to { opacity: 0; visibility: hidden; } }

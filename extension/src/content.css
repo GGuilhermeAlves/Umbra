@@ -1,0 +1,39 @@
+/* Umbra page rules. Nothing here does anything until content.js sets the matching
+   data-umbra-* attribute on <html>, so turning a feature off is just removing it. */
+
+/* Smooth fades: while a feature turns on or off, every element briefly animates its
+   colours, text thickness and filters. The attribute is removed when the fade ends. */
+html[data-umbra-fading], html[data-umbra-fading] *, html[data-umbra-fading] *::before, html[data-umbra-fading] *::after {
+  transition: background-color var(--umbra-fade, .45s) ease, color var(--umbra-fade, .45s) ease,
+    border-color var(--umbra-fade, .45s) ease, filter var(--umbra-fade, .45s) ease,
+    opacity var(--umbra-fade, .45s) ease, -webkit-text-stroke-width var(--umbra-fade, .45s) ease !important;
+}
+
+/* 1. Sharp text. Chromium: an invisible layer with a filter that changes nothing makes the
+   browser smooth the text beneath it in grey instead of colour. */
+umbra-aa {
+  display: block !important; position: fixed !important; inset: 0 !important; z-index: 2147483647 !important;
+  pointer-events: none !important; background: transparent !important; margin: 0 !important; padding: 0 !important;
+  contain: strict; backdrop-filter: url(#umbra-aa-noop); -webkit-backdrop-filter: url(#umbra-aa-noop);
+}
+/* Firefox: a filter on the page does the same. */
+html[data-umbra-ffaa] { filter: opacity(.9999) !important; }
+
+/* Smart contrast: dark text a little thicker, light text a little thicker and dimmer. */
+html[data-umbra-smart] [data-umbra-t="d"] { -webkit-text-stroke-width: var(--umbra-dw, 0px) !important; }
+html[data-umbra-smart] [data-umbra-t="l"] {
+  -webkit-text-stroke-width: var(--umbra-lw, 0px) !important;
+  color: rgb(calc(var(--umbra-r) * var(--umbra-ld, 1)) calc(var(--umbra-g) * var(--umbra-ld, 1)) calc(var(--umbra-b) * var(--umbra-ld, 1)) / var(--umbra-a, 1)) !important;
+}
+
+/* 2. True black: near-black backgrounds pushed down to black (cards keep their difference). */
+html[data-umbra-black][data-umbra-k], html[data-umbra-black] [data-umbra-k] { background-color: var(--umbra-kb, #000) !important; }
+
+/* 3. Burn-in care: fixed headers and sidebars a little darker, video logos faded. */
+html[data-umbra-static] [data-umbra-s] { filter: brightness(var(--umbra-sb, .85)) !important; }
+html[data-umbra-wm] :is(.ytp-watermark, .iv-branding, .branding-img-container, .ytp-ce-element-show .ytp-ce-channel) {
+  opacity: var(--umbra-wo, .15) !important; transition: opacity .5s ease !important;
+}
+
+/* 4. Idle cursor. */
+html[data-umbra-nocursor], html[data-umbra-nocursor] * { cursor: none !important; }

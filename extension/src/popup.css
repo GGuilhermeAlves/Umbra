@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  width: 360px; max-height: 600px; position: relative; overflow: hidden; color: #fff; background: #000;
+  font: 400 13px/1.35 "YouTube Sans", Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+/* Frosted "see-through" look, same as Glaux and Lampyris: a blurred snapshot of the tab behind. */
+.backdrop { position: fixed; inset: -40px; z-index: 0; background: #0a0a0a; filter: blur(24px) saturate(1.2); transform: scale(1.05); }
+.shot { position: absolute; inset: 0; background-repeat: no-repeat; opacity: 0; will-change: opacity; }
+.shot.base { opacity: 1; z-index: 1; }
+.shot.incoming { z-index: 2; transition: opacity .35s ease; }
+.shot.incoming.in { opacity: 1; }
+main { position: relative; z-index: 1; padding: 12px; background: rgba(0, 0, 0, .3); max-height: 600px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+header { display: flex; align-items: center; gap: 12px; padding: 4px 6px 4px 2px; margin-bottom: 10px; }
+.logo { width: 44px; height: 44px; border-radius: 11px; }
+.name { flex: 1; min-width: 0; }
+h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.1px; }
+#status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scope { margin-bottom: 8px; }
+.scope-hint { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 6px; overflow: hidden; max-height: 0; opacity: 0; transition: max-height .35s var(--ease), opacity .3s var(--ease), margin .35s var(--ease); }
+.scope.site .scope-hint { max-height: 40px; opacity: 1; margin-top: 6px; }
+#scopeSite { overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+#resetSite { flex: none; transition: opacity .3s; }
+#resetSite[hidden] { display: inline; opacity: 0; pointer-events: none; }
+#cards { transition: opacity .3s var(--ease), filter .3s var(--ease); }
+#cards.off { opacity: .35; pointer-events: none; filter: saturate(0); }
+footer { margin-top: 10px; text-align: center; }

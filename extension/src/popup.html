@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="controls.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><div class="shot" id="shotA"></div><div class="shot" id="shotB"></div></div>
+  <main>
+    <header>
+      <img src="../icons/icon128.png" alt="" class="logo">
+      <div class="name"><h1>Umbra</h1><small id="status"></small></div>
+      <label class="switch big"><input type="checkbox" id="enabled"><span></span></label>
+    </header>
+
+    <div class="scope" id="scopeBox">
+      <div class="seg" id="scope">
+        <button type="button" data-v="all" data-i18n="scopeAll"></button>
+        <button type="button" data-v="site" id="scopeSite"></button>
+      </div>
+      <div class="scope-hint"><small id="scopeHint"></small><button type="button" class="link" id="resetSite" data-i18n="resetSite"></button></div>
+    </div>
+
+    <div id="cards"></div>
+
+    <footer><button type="button" class="link" id="more" data-i18n="moreSettings"></button></footer>
+  </main>
+  <script src="settings.js"></script>
+  <script src="ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

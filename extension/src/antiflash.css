@@ -1,0 +1,11 @@
+/* Umbra anti-flash: the page starts under a black cover that fades away as soon as it has
+   painted (content.js adds data-umbra-af="go"). If the script never runs, the cover still
+   fades by itself after a moment, so a page is never left hidden. */
+html::after {
+  content: ""; position: fixed; inset: 0; z-index: 2147483647; pointer-events: none;
+  background: #000; opacity: 1;
+  animation: umbra-af-out .5s ease 1.6s forwards;
+}
+html[data-umbra-af="go"]::after { animation: umbra-af-out var(--umbra-af-ms, .35s) ease forwards; }
+html[data-umbra-af="done"]::after { content: none; }
+@keyframes umbra-af-out { to { opacity: 0; visibility: hidden; } }

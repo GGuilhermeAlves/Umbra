@@ -1,0 +1,308 @@
+{
+  "extName": {
+    "message": "Umbra"
+  },
+  "extDesc": {
+    "message": "Tira a franja colorida das letras em telas WOLED e QD-OLED, troca o quase preto por preto puro e protege o painel contra burn-in. Cada função liga, desliga e se ajusta por site."
+  },
+  "saverHint": {
+    "message": "A Umbra escureceu esta página para proteger sua tela. Mexa o mouse para voltar."
+  },
+  "loupeBefore": {
+    "message": "Antes"
+  },
+  "loupeAfter": {
+    "message": "Umbra"
+  },
+  "loupeWait": {
+    "message": "Atualizando…"
+  },
+  "loupeNoPage": {
+    "message": "A lupa não funciona nesta página"
+  },
+  "f_text": {
+    "message": "Texto nítido"
+  },
+  "f_text_d": {
+    "message": "Tira as bordas coloridas das letras em telas OLED"
+  },
+  "f_black": {
+    "message": "Eclipse"
+  },
+  "f_black_d": {
+    "message": "Preto de verdade: o quase preto dos sites escuros vira preto puro"
+  },
+  "f_staticDim": {
+    "message": "Penumbra"
+  },
+  "f_staticDim_d": {
+    "message": "Cabeçalhos e barras laterais que nunca saem do lugar ficam um pouco mais escuros"
+  },
+  "f_watermarks": {
+    "message": "Esmaecer logos de vídeos"
+  },
+  "f_watermarks_d": {
+    "message": "Logos de canais que ficam parados em cima dos vídeos do YouTube"
+  },
+  "f_saver": {
+    "message": "Corona"
+  },
+  "f_saver_d": {
+    "message": "Protetor de tela: a página parada escurece (nunca com vídeo tocando)"
+  },
+  "f_cursor": {
+    "message": "Esconder o cursor parado"
+  },
+  "f_cursor_d": {
+    "message": "O ponteiro do mouse some quando você para de mexer"
+  },
+  "f_antiflash": {
+    "message": "Aurora"
+  },
+  "f_antiflash_d": {
+    "message": "Anti-flash: as páginas surgem do preto em vez de dar um clarão branco"
+  },
+  "f_loupe": {
+    "message": "Lupa de comparação"
+  },
+  "f_loupe_d": {
+    "message": "Amplia o texto e mostra o antes e o depois da Umbra"
+  },
+  "f_fade": {
+    "message": "Transições suaves"
+  },
+  "f_fade_d": {
+    "message": "As mudanças aparecem e somem com fade, sem saltos"
+  },
+  "o_enabled": {
+    "message": "Umbra"
+  },
+  "o_smart": {
+    "message": "Contraste inteligente"
+  },
+  "o_smart_d": {
+    "message": "Texto escuro um pouco mais encorpado e texto claro um pouco menos brilhante"
+  },
+  "o_darkWeight": {
+    "message": "Espessura do texto escuro"
+  },
+  "o_lightWeight": {
+    "message": "Espessura do texto claro"
+  },
+  "o_lightDim": {
+    "message": "Redução do brilho do texto claro"
+  },
+  "o_blackLevel": {
+    "message": "O que conta como quase preto"
+  },
+  "o_blackLevel_d": {
+    "message": "Mais alto pega também cinzas escuros, como o do Discord"
+  },
+  "o_staticAmount": {
+    "message": "Quanto mais escuro"
+  },
+  "o_watermarkOpacity": {
+    "message": "Visibilidade do logo"
+  },
+  "o_saverMinutes": {
+    "message": "Ligar depois de"
+  },
+  "o_cursorSeconds": {
+    "message": "Esconder depois de"
+  },
+  "o_antiflashDarkOnly": {
+    "message": "Só quando o sistema estiver no tema escuro"
+  },
+  "o_loupeZoom": {
+    "message": "Zoom"
+  },
+  "o_loupeSim": {
+    "message": "Mostrar os pixels como"
+  },
+  "o_loupeSim_d": {
+    "message": "As opções de subpixel desenham cada pixel do jeito que o seu painel acende"
+  },
+  "o_fadeMs": {
+    "message": "Duração"
+  },
+  "sim_none": {
+    "message": "Pixels"
+  },
+  "sim_rgb": {
+    "message": "RGB (LCD)"
+  },
+  "sim_woled": {
+    "message": "WOLED"
+  },
+  "sim_qdoled": {
+    "message": "QD-OLED"
+  },
+  "b_calibrate": {
+    "message": "Calibrar para os meus olhos…"
+  },
+  "b_openLoupe": {
+    "message": "Abrir a lupa nesta página"
+  },
+  "unitMin": {
+    "message": "$1 min"
+  },
+  "unitSec": {
+    "message": "$1 s"
+  },
+  "unitMs": {
+    "message": "$1 ms"
+  },
+  "scopeAll": {
+    "message": "Todos os sites"
+  },
+  "scopeHint": {
+    "message": "O que você mudar aqui vale só para $1"
+  },
+  "resetSite": {
+    "message": "Restaurar"
+  },
+  "moreSettings": {
+    "message": "Mais ajustes e calibração"
+  },
+  "statusNoSite": {
+    "message": "A Umbra não roda nesta página"
+  },
+  "statusOff": {
+    "message": "Desligada em todos os sites"
+  },
+  "statusOn": {
+    "message": "Ligada em $1"
+  },
+  "statusSiteOff": {
+    "message": "Desligada em $1"
+  },
+  "tagline": {
+    "message": "Sem franja colorida nas letras. Sem cinza no lugar do preto."
+  },
+  "welcomeTitle": {
+    "message": "Boas-vindas à Umbra"
+  },
+  "welcomeText": {
+    "message": "A Umbra já está funcionando em todos os sites. Leve 30 segundos para ajustar o texto para a sua tela e os seus olhos: são três rodadas, e em cada uma você escolhe a amostra que lê melhor."
+  },
+  "welcomeCalibrate": {
+    "message": "Calibrar o texto"
+  },
+  "welcomeSkip": {
+    "message": "Agora não"
+  },
+  "calTitle": {
+    "message": "Calibrar o texto"
+  },
+  "cal1": {
+    "message": "Texto escuro em página clara"
+  },
+  "cal1d": {
+    "message": "Qual delas lê melhor? Repare nas letras finas."
+  },
+  "cal2": {
+    "message": "Texto claro no preto"
+  },
+  "cal2d": {
+    "message": "Qual parece mais nítida, sem parecer borrada nem grossa demais?"
+  },
+  "cal3": {
+    "message": "Brilho do texto claro"
+  },
+  "cal3d": {
+    "message": "No OLED, letras brancas podem parecer brilhar demais. Escolha a mais confortável."
+  },
+  "calSample": {
+    "message": "Jovem craque belga prediz o fim da sexta-feira. Um pequeno jabuti xereta viu dez cegonhas felizes — 0123456789."
+  },
+  "calDone": {
+    "message": "Pronto"
+  },
+  "calDoneText": {
+    "message": "Os ajustes do texto foram salvos. Cada um tem um botão ↺ em Texto nítido para voltar ao padrão."
+  },
+  "calAgain": {
+    "message": "Começar de novo"
+  },
+  "calSeeFeatures": {
+    "message": "Ver todas as funções"
+  },
+  "featuresTitle": {
+    "message": "Funções"
+  },
+  "featuresSub": {
+    "message": "Tudo pode ser ligado e desligado. Para mudar só um site, use o popup da extensão estando nele."
+  },
+  "sitesTitle": {
+    "message": "Sites com ajustes próprios"
+  },
+  "sitesSub": {
+    "message": "O que você mudou para um site específico pelo popup."
+  },
+  "sitesEmpty": {
+    "message": "Nenhum por enquanto."
+  },
+  "siteAllOff": {
+    "message": "Umbra desligada neste site"
+  },
+  "on": {
+    "message": "ligado"
+  },
+  "off": {
+    "message": "desligado"
+  },
+  "privacyLine": {
+    "message": "A Umbra funciona inteiramente no seu computador. Sem estatísticas e sem servidores."
+  },
+  "resetOne": {
+    "message": "Voltar ao padrão"
+  },
+  "resetAll": {
+    "message": "Restaurar tudo"
+  },
+  "resetAllConfirm": {
+    "message": "Clique de novo para restaurar tudo"
+  },
+  "o_loupeKey": {
+    "message": "Atalho"
+  },
+  "o_loupeKey_d": {
+    "message": "Clique e aperte as teclas. Backspace remove o atalho."
+  },
+  "keysPress": {
+    "message": "Aperte as teclas…"
+  },
+  "keysNone": {
+    "message": "Nenhum"
+  },
+  "keysNeedMod": {
+    "message": "Use também Ctrl, Alt ou ⌘"
+  },
+  "calNow": {
+    "message": "Atual"
+  },
+  "calAfter": {
+    "message": "Depois"
+  },
+  "calPick": {
+    "message": "Opções: passe o mouse para ver, clique para escolher"
+  },
+  "calCurrent": {
+    "message": "atual"
+  },
+  "calBack": {
+    "message": "Voltar"
+  },
+  "calNext": {
+    "message": "Próximo"
+  },
+  "calReview": {
+    "message": "Antes e depois"
+  },
+  "calReviewText": {
+    "message": "O seu texto hoje ao lado das escolhas que você fez. Clique em Aplicar para salvar."
+  },
+  "calApply": {
+    "message": "Aplicar"
+  }
+}
