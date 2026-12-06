@@ -100,6 +100,9 @@ The mouse pointer disappears after 3 seconds without moving (1 to 10) and comes 
 | WOLED (red, white, blue and green in a row) | Monitors and TVs with LG Display panels | Text fringing goes away. Eclipse, Penumbra and Corona help against burn-in. |
 | QD-OLED (triangular subpixels) | Monitors with Samsung Display panels | The side fringing goes away. A much milder edge from the panel's own shape can remain above and below letters. |
 | OLED with RGB subpixels in a row | Some laptops and newer panels | ClearType already matches the panel, so fringing is small. The other features apply the same. |
+| LCD IPS, VA or TN (RGB subpixels) | Most ordinary monitors | There's no text fringing: ClearType was made for this screen and still makes text a bit sharper horizontally, so you can leave the text fix off. There's no burn-in either, since the backlight is always on: Penumbra, logo dimming and Corona aren't needed. Aurora, the idle cursor and smart contrast help the same. On VA, Eclipse makes black a little deeper; on IPS and TN it barely changes. |
+| LCD with BGR subpixels, or a monitor in portrait | Some TVs and monitors, and screens rotated to portrait | ClearType gets the colour order wrong and fringing shows up. The text fix helps here too. |
+| Mini-LED (IPS or VA with local dimming) | Monitors and laptops with hundreds of backlight zones | With a #000 background, Eclipse lets the backlight zones switch off for real, which cuts the halo around text on dark pages. |
 | macOS (any screen) | — | macOS already draws text in grey. Smart contrast and the other features still apply. |
 
 ## How it works

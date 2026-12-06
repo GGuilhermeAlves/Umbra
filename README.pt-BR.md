@@ -100,6 +100,9 @@ O ponteiro do mouse some depois de 3 segundos parado (de 1 a 10) e volta no prim
 | WOLED (vermelho, branco, azul e verde em fila) | Monitores e TVs com painel LG Display | A franja do texto some. Eclipse, Penumbra e Corona ajudam contra burn-in. |
 | QD-OLED (subpixels em triângulo) | Monitores com painel Samsung Display | A franja lateral some. Uma borda bem mais leve, que vem do formato do painel, pode continuar acima e abaixo das letras. |
 | OLED com subpixels RGB em fila | Alguns notebooks e painéis mais novos | O ClearType já combina com o painel, então a franja é pequena. As outras funções valem do mesmo jeito. |
+| LCD IPS, VA ou TN (subpixels RGB) | A maioria dos monitores comuns | Não há text fringing: o ClearType foi feito para essa tela e ainda deixa o texto um pouco mais nítido na horizontal, então vale desligar a correção do texto. Também não há burn-in, porque a luz de fundo fica sempre acesa: Penumbra, logo dimming e Corona não são necessários. Aurora, cursor parado e contraste inteligente ajudam do mesmo jeito. No VA, o Eclipse deixa o preto um pouco mais fundo; no IPS e no TN, quase não muda. |
+| LCD com subpixels BGR, ou monitor na vertical | Algumas TVs e monitores, e telas giradas para retrato | O ClearType erra a ordem das cores e aparece franja. A correção do texto ajuda aqui também. |
+| Mini-LED (IPS ou VA com local dimming) | Monitores e notebooks com centenas de zonas de luz | Com fundo #000, o Eclipse deixa as zonas da luz de fundo apagarem de verdade, o que diminui o halo em volta do texto em páginas escuras. |
 | macOS (qualquer tela) | — | O macOS já desenha o texto em cinza. O contraste inteligente e o resto das funções continuam valendo. |
 
 ## Como funciona
