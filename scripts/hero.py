@@ -16,9 +16,9 @@ LEFT_BG, RIGHT_BG = np.array([20, 20, 20]), np.array([0, 0, 0])
 FONT = '/usr/share/fonts/opentype/inter/Inter-%s.otf'
 
 TEXT = {
-  'pt_BR': dict(tag='Tira a franja colorida das letras e apaga o quase preto no OLED',
+  'pt_BR': dict(tag='Tira o text fringing das letras e apaga o quase preto no OLED',
                 left=('Sem Umbra', 'ClearType colorido · fundo #141414'), right=('Umbra', 'texto em cinza · preto #000')),
-  'en':    dict(tag='Takes the colour fringe off text and switches near-black off on OLED',
+  'en':    dict(tag='Removes text fringing and switches near-black off on OLED',
                 left=('Without Umbra', 'colour ClearType · #141414 background'), right=('Umbra', 'grey text · true #000 black')),
 }
 
