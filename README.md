@@ -107,13 +107,14 @@ The mouse pointer disappears after 3 seconds without moving (1 to 10) and comes 
 
 ## How it works
 
-- **Grey text (Chromium):** an invisible layer covers the page with an SVG `backdrop-filter` that changes nothing. Just by being there, it makes the browser draw the text beneath it in grey instead of colour.
-- **Grey text (Firefox):** a `filter: opacity(.9999)` on the page has the same effect.
-- **Smart contrast:** each element with text is marked light or dark from its colour. Dark text gets a `-webkit-text-stroke`; light text gets the stroke and a dimmed colour.
-- **Eclipse:** Umbra reads each element's background colour and picks the neutral near-blacks. The darkest becomes #000 and the others come down in proportion, so each shade stays apart from its neighbour. Site theme switches are picked up as they happen.
-- **Transitions:** everything is switched by `data-umbra-*` attributes on `<html>`. During a change, a temporary rule makes colours, filters and text weight fade.
-- **Aurora:** only on the sites where it's on, Umbra registers a stylesheet with a black cover that lifts as soon as the page has painted. If anything fails, it lifts by itself after 1.6 s.
-- **Loupe:** two captures of the visible tab (without and with the text changes), enlarged in the browser.
+- **Text fringing:** browsers usually draw letters with coloured edges, assuming the screen is an ordinary LCD. Umbra puts an invisible layer over the page, and just having it there makes the browser swap those coloured edges for grey. Text stays text (you can select, copy and search it) and nothing on the page moves.
+- **Eclipse:** Umbra looks at the background colour of each part of the page. Near-blacks go down to true black, and slightly lighter greys come down with them in proportion, so cards and menus still show.
+- **Penumbra, logo dimming, Corona and the cursor:** Umbra notices what always sits in the same place (fixed bars, channel logos, a page left untouched, the mouse pointer) and darkens, fades or hides it. Everything goes back to normal on the first movement or when you switch the feature off.
+- **Aurora:** the page starts under a black cover, which fades away as soon as the page has finished drawing.
+- **Transitions:** every change fades in or out instead of jumping.
+- **It all stays on your computer:** nothing is sent anywhere. Settings live in the browser itself.
+
+The technical details of each part are in [Development](#development).
 
 ## Limits
 

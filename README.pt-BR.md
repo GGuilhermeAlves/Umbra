@@ -107,13 +107,14 @@ O ponteiro do mouse some depois de 3 segundos parado (de 1 a 10) e volta no prim
 
 ## Como funciona
 
-- **Texto em cinza (Chromium):** uma camada invisível cobre a página com um `backdrop-filter` SVG que não altera nada. Só por ela existir, o navegador passa a desenhar o texto embaixo em tons de cinza em vez de colorido.
-- **Texto em cinza (Firefox):** um `filter: opacity(.9999)` na página tem o mesmo efeito.
-- **Contraste inteligente:** cada elemento com texto é marcado como claro ou escuro pela cor dele. O escuro recebe `-webkit-text-stroke`; o claro recebe o traço e a cor com brilho reduzido.
-- **Eclipse:** a Umbra lê a cor de fundo de cada elemento e pega os quase pretos neutros. O mais escuro vira #000, e os outros descem na mesma proporção, para cada tom continuar diferente do vizinho. Mudanças de tema do site são detectadas na hora.
-- **Transições:** tudo é ligado por atributos `data-umbra-*` no `<html>`. Durante uma mudança, uma regra temporária faz as cores, os filtros e a espessura do texto mudarem com fade.
-- **Aurora:** só nos sites em que está ligada, a Umbra registra uma folha de estilo com uma cobertura preta que desaparece assim que a página termina de ser desenhada. Se algo falhar, ela some sozinha em 1,6 s.
-- **Lupa:** duas capturas da aba visível (sem e com as mudanças no texto), ampliadas no próprio navegador.
+- **Text fringing:** o navegador costuma desenhar as letras com bordas coloridas, achando que a tela é um LCD comum. A Umbra põe uma camada invisível por cima da página, e só a presença dela já faz o navegador trocar as bordas coloridas por cinza. O texto continua sendo texto (dá para selecionar, copiar e pesquisar) e nada na página muda de lugar.
+- **Eclipse:** a Umbra olha a cor de fundo de cada parte da página. Os quase pretos descem para preto puro, e os cinzas um pouco mais claros descem junto, na mesma proporção, para cartões e menus continuarem aparecendo.
+- **Penumbra, logo dimming, Corona e cursor:** a Umbra repara no que fica sempre no mesmo lugar (barras fixas, logos de canal, uma página parada, o ponteiro do mouse) e escurece, esmaece ou esconde isso. Tudo volta ao normal no primeiro movimento ou quando você desliga a função.
+- **Aurora:** a página começa coberta de preto, e a cobertura some com fade assim que a página termina de ser desenhada.
+- **Transições:** cada mudança acontece com fade, ligando ou desligando, e nunca de uma vez.
+- **Tudo fica no seu computador:** nada é enviado para lugar nenhum. As configurações ficam no próprio navegador.
+
+Os detalhes técnicos de cada parte estão em [Desenvolvimento](#desenvolvimento).
 
 ## Limites
 
