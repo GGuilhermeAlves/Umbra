@@ -28,7 +28,7 @@ Runs in **Chrome, Edge, Brave, Opera, Vivaldi** (Chromium 120+) and **Firefox 14
 | Chromium | Download `umbra-<version>-chrome.zip` and extract it to a folder you'll keep. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`…), turn on **Developer mode**, click **Load unpacked** and pick the extracted folder. |
 | Firefox | Download `umbra-<version>-firefox.zip` and extract it. Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and pick the folder's `manifest.json`. |
 
-On install, a welcome page opens with the text calibration (you can skip it). Tabs that were already open get Umbra right away, without reloading.
+On install, **only the text fringing fix and smart contrast are on**. Eclipse, Penumbra, logo dimming, Corona, Aurora, the idle cursor and the loupe stay off until you switch each one on in the popup. A welcome page also opens with the text calibration (you can skip it). Tabs that were already open get Umbra right away, without reloading.
 
 ## Text fringing
 
@@ -81,7 +81,7 @@ The mouse pointer disappears after 3 seconds without moving (1 to 10) and comes 
 
 <p align="center"><a href="docs/demo-loupe-en.png"><img src="docs/demo-loupe-en.png" width="100%" alt="The loupe over a title: half with coloured edges, half in grey; next to it, the same loupe drawing a QD-OLED's subpixels"></a></p>
 
-<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> (or the popup button) opens a loupe that follows the mouse: half as the browser draws it without Umbra, half with it. **Pixels** mode shows what leaves the computer. **RGB**, **WOLED** and **QD-OLED** modes simulate how each kind of panel lights those pixels. The shortcut belongs to the extension and changes with one click: press the new keys and you're done.
+With the loupe switched on in the popup, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> (or the popup button) opens a loupe that follows the mouse: half as the browser draws it without Umbra, half with it. **Pixels** mode shows what leaves the computer. **RGB**, **WOLED** and **QD-OLED** modes simulate how each kind of panel lights those pixels. The shortcut belongs to the extension and changes with one click: press the new keys and you're done.
 
 ### Everything adjustable, per site
 

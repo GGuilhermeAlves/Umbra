@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-07
+
+- On a fresh install only the text fringing fix and smart contrast are on. Eclipse, Penumbra, logo dimming, Corona, Aurora, the idle cursor and the loupe start off, for you to switch on in the popup. When updating from 1.0.1, features you never touched also start off; ones you switched on yourself stay on.
+
 ## 1.0.1 — 2026-12-06
 
 - Calibration always shows before → after: your text as it is now next to the option you hover or pick, with the options below, Back and Next buttons, and a before/after review before applying. Your current value is always one of the options.

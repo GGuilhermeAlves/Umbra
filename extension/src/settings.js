@@ -4,6 +4,8 @@
 (() => {
   const api = globalThis.browser ?? globalThis.chrome;
 
+  // Out of the box only the text fringing fix and smart contrast are on; everything else
+  // waits for the user to switch it on.
   const DEFAULTS = {
     enabled: true,
     // transitions
@@ -15,18 +17,18 @@
     lightWeight: 0,        // extra thickness for light text, in 1/100 px
     lightDim: 8,           // % less brightness for light text
     // 2. true black
-    black: true,
+    black: false,
     blackLevel: 40,        // how dark (0-255, brightest channel) still counts as "almost black"
     // 3. burn-in care
-    staticDim: true, staticAmount: 15,     // % darker for fixed headers/sidebars
-    watermarks: true, watermarkOpacity: 15, // % opacity left on video logos
-    saver: true, saverMinutes: 5,
+    staticDim: false, staticAmount: 15,     // % darker for fixed headers/sidebars
+    watermarks: false, watermarkOpacity: 15, // % opacity left on video logos
+    saver: false, saverMinutes: 5,
     // 4. idle cursor
-    cursor: true, cursorSeconds: 3,
+    cursor: false, cursorSeconds: 3,
     // 5. anti-flash
-    antiflash: true, antiflashDarkOnly: true,
+    antiflash: false, antiflashDarkOnly: true,
     // 6. loupe
-    loupe: true, loupeKey: 'Alt+Shift+KeyU', loupeZoom: 8, loupeSim: 'none', // none | rgb | woled | qdoled
+    loupe: false, loupeKey: 'Alt+Shift+KeyU', loupeZoom: 8, loupeSim: 'none', // none | rgb | woled | qdoled
     // first run
     calibrated: false,
   };

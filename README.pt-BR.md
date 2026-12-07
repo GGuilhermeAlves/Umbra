@@ -28,7 +28,7 @@ Funciona no **Chrome, Edge, Brave, Opera, Vivaldi** (Chromium 120+) e no **Firef
 | Chromium | Baixe o `umbra-<versão>-chrome.zip` e extraia numa pasta que você não vá apagar. Abra `chrome://extensions` (ou `edge://extensions`, `brave://extensions`…), ative o **Modo do desenvolvedor**, clique em **Carregar sem compactação** e escolha a pasta extraída. |
 | Firefox | Baixe o `umbra-<versão>-firefox.zip` e extraia. Abra `about:debugging#/runtime/this-firefox`, clique em **Carregar extensão temporária…** e escolha o `manifest.json` da pasta. |
 
-Ao instalar, abre uma página de boas-vindas com a calibração do texto (dá para pular). As abas que já estavam abertas recebem a Umbra na hora, sem precisar recarregar.
+Ao instalar, **só a correção do text fringing e o contraste inteligente vêm ligados**. Eclipse, Penumbra, logo dimming, Corona, Aurora, cursor parado e lupa ficam desligados até você ligar cada um no popup. Também abre uma página de boas-vindas com a calibração do texto (dá para pular). As abas que já estavam abertas recebem a Umbra na hora, sem precisar recarregar.
 
 ## Text fringing (a franja colorida)
 
@@ -81,7 +81,7 @@ O ponteiro do mouse some depois de 3 segundos parado (de 1 a 10) e volta no prim
 
 <p align="center"><a href="docs/demo-loupe-pt_BR.png"><img src="docs/demo-loupe-pt_BR.png" width="100%" alt="A lupa sobre um título: metade com bordas coloridas, metade em cinza; ao lado, a mesma lupa desenhando os subpixels de um QD-OLED"></a></p>
 
-<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> (ou o botão no popup) abre uma lupa que segue o mouse: metade como o navegador desenha sem a Umbra, metade com ela. O modo **Pixels** mostra o que sai do computador. Os modos **RGB**, **WOLED** e **QD-OLED** simulam como cada tipo de painel acende esses pixels. O atalho é da própria extensão e muda com um clique: aperte as novas teclas e pronto.
+Com a lupa ligada no popup, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> (ou o botão no popup) abre uma lupa que segue o mouse: metade como o navegador desenha sem a Umbra, metade com ela. O modo **Pixels** mostra o que sai do computador. Os modos **RGB**, **WOLED** e **QD-OLED** simulam como cada tipo de painel acende esses pixels. O atalho é da própria extensão e muda com um clique: aperte as novas teclas e pronto.
 
 ### Tudo ajustável, por site
 
